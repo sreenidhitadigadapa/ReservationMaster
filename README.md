@@ -42,24 +42,6 @@ javac -d bin -cp student.jar src/main/*.java src/tests/*.java
 
 To execute the complete test suite, use Eclipse's JUnit Test runner as described above.
 
-## How the View Connects to the Model
-
-Every user action goes through `ReservationController`, which calls `ReservationModel` and then passes the result to `ReservationView`.
-
-The view keeps no copy of model state. Its only fields are the `Scanner` and the output stream. Each display is built from data the controller just fetched from the model, such as a fresh `Party[]` from `getWaitlist`, so what the host sees always matches the model's current state.
-
-## Input Validation
-
-The program survives the bad input named in our scope:
-
-- A non-number or out-of-range menu choice.
-- A blank name or a name containing digits or symbols.
-- A party size that is not a number, is zero or negative, or is above 20.
-- A section answer other than I, O, or E.
-- An answer of E when choosing a line to seat from.
-
-In each case, the program re-prompts and shows an example of valid input.
-
 ## Final Attribution
 
 | File | Who | How |
